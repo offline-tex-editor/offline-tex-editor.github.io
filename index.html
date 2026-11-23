@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <div class="desk">
   <nav class="toc" aria-label="On this page">
-    <p class="toc-name">Offline TeX Editor <span>0.3.1</span></p>
+    <p class="toc-name">Offline TeX Editor <span>0.3.2</span></p>
     <ul>
 <li><a href="#install">Install</a></li>
 <li><a href="#run">Run</a></li>
@@ -83,6 +83,8 @@ cd offline-tex-editor
 <h3 id="teams-webdav-nextcloud-owncloud">Teams: WebDAV (Nextcloud, ownCloud)</h3>
 <ul><li>Share a project through a folder on a WebDAV server, such as Nextcloud, ownCloud or a NAS. Everyone edits their own copy, offline, and presses <strong>Sync</strong>: what changed here is uploaded, and what teammates changed is downloaded. It is not live co-editing: changes travel when someone syncs. See <a href="#sharing-a-project-over-webdav">Sharing a project over WebDAV</a></li><li>When two people changed the same file, their edits are merged (with git, when it is installed). Edits to the same lines get conflict markers, which the editor highlights, and the file is uploaded once they are resolved. Without git, and for images, the server's version is saved next to yours as "name (server copy).ext"</li><li>Nothing on the server is overwritten by accident: an upload is refused when a teammate uploaded a newer version in the meantime, and the next sync merges the two. Files deleted on the server go to <code>build/.editor-trash/</code> here</li><li>The panel checks the server every few minutes, so it shows when teammates changed something. A new or changed <code>.latexmkrc</code> from the server (it runs as a program when you compile) is downloaded only after you review and accept it</li><li>Syncs the sources, images and PDFs, and folders (empty ones too), never <code>build/</code> or <code>.git/</code>. A folder is deleted on the other side only once it is empty, so files that are not synced (a teammate's notes, say) are never deleted with it. It works alongside git: WebDAV shares the files, git keeps the history</li><li>Works on Windows and macOS, where <code>Fig.png</code> and <code>fig.png</code> are the same file: a rename that changes only the case is followed on both sides, and two files on the server whose names differ only in case are left out, with a message asking to rename one (on Linux they are synced, with a warning for teammates on the other systems)</li></ul>
 <h2 id="whats-new">What's new</h2>
+<h3 id="032-2026-11-23">0.3.2 (2026-11-23)</h3>
+<ul><li>A missing or extra brace, a missing <code>\begin{document}</code> or a command that belongs in the preamble is shown in the error list with its hint, instead of the compile failing with no errors listed</li></ul>
 <h3 id="031-2026-11-22">0.3.1 (2026-11-22)</h3>
 <ul><li><strong>A new side bar</strong>: one icon each for Files, Outline, Search, Git and WebDAV, instead of tab buttons cut short. The number of changed files shows on the Git icon, and a dot on the WebDAV icon when there is something to sync</li><li>Files and folders in the list have icons; the buttons for a new file or folder, adding files, renaming and deleting are icons too. Folder names keep their case</li><li>In the Search panel, match case, whole words and regular expressions are toggle buttons</li><li>In the dark theme, scroll bars and other browser controls are dark too</li></ul>
 <h3 id="030-2026-11-22">0.3.0 (2026-11-22)</h3>
@@ -152,13 +154,13 @@ cd offline-tex-editor
           <label for="s-system">Your system</label>
           <input id="s-system" name="system" placeholder="For example: Ubuntu 24.04, TeX Live 2024, Firefox 130">
         </div>
-        <input type="hidden" name="version" value="0.3.1">
+        <input type="hidden" name="version" value="0.3.2">
         <button type="submit" class="primary">Continue on GitHub</button>
       </form>
     </section>
 
     <footer>
-      <p>Offline TeX Editor 0.3.1 (<a href="https://pypi.org/project/offline-tex-editor/">on PyPI</a>,
+      <p>Offline TeX Editor 0.3.2 (<a href="https://pypi.org/project/offline-tex-editor/">on PyPI</a>,
         <a href="https://github.com/offline-tex-editor/offline-tex-editor">source code on GitHub</a>), released under the MIT License. It includes
         CodeMirror (MIT) and pdf.js (Apache-2.0).</p>
       <p>TeX is a trademark of the American Mathematical Society.</p>
